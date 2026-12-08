@@ -27,7 +27,7 @@ export default function RecruitmentPage() {
 
         <div className="news-content mt-8">
           <p>
-            Phòng thí nghiệm <strong>TTLab (The Things Lab)</strong> — Khoa Kỹ thuật Máy tính, Trường ĐH Công nghệ Thông tin,
+            Nhóm nghiên cứu <strong>TTLab (The Things Lab)</strong> — Khoa Kỹ thuật Máy tính, Trường ĐH Công nghệ Thông tin,
             ĐHQG-HCM — tuyển <strong>{totalSlots} sinh viên</strong> tham gia {r.projects.length} đề tài nghiên cứu về IoT, truyền
             thông không dây và TinyML. Giảng viên hướng dẫn: <strong>{r.supervisor}</strong>.
           </p>
