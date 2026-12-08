@@ -1,4 +1,5 @@
 import { repo, type Post } from "@/lib/posts-repo";
+import { recruitmentPost } from "@/lib/data/recruitment";
 
 export function postDate(p: Post) {
   const d = new Date(p.publishedAt ?? p.createdAt);
@@ -10,7 +11,8 @@ export function postDate(p: Post) {
 
 // Bài đã đăng, mới nhất trước (repo.list đã sắp theo ngày đăng)
 export async function listPublishedNews(limit?: number) {
-  const posts = await repo.list("published");
+  const date = (p: Post) => new Date(p.publishedAt ?? p.createdAt).getTime();
+  const posts = [recruitmentPost, ...(await repo.list("published"))].sort((a, b) => date(b) - date(a));
   return limit ? posts.slice(0, limit) : posts;
 }
 
