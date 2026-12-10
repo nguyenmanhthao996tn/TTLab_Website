@@ -1,16 +1,15 @@
 import type { Post } from "@/lib/posts-repo";
 
 // Bài tuyển sinh viên nghiên cứu — trang tĩnh tại app/news/tuyen-sinh-vien, nằm trong git (không qua data/posts.json).
-// Thêm đề tài: bỏ poster vào public/news/tuyen-sinh-vien/ rồi thêm 1 dòng vào `projects`.
+// Thêm đề tài: bỏ poster vào public/news/tuyen-sinh-vien/ rồi thêm 1 dòng vào `projects` (partner: tùy chọn).
 export const recruitment = {
   slug: "tuyen-sinh-vien",
   title: "TTLab tuyển sinh viên tham gia đề tài nghiên cứu",
   excerpt:
-    "TTLab tuyển sinh viên năm 2 tham gia các đề tài về IoT, truyền thông không dây và TinyML dưới sự hướng dẫn của TS. Nguyễn Mạnh Thảo.",
+    "TTLab tuyển sinh viên năm 2 tham gia các đề tài về IoT, truyền thông không dây, TinyML và hệ thống nhúng, trong đó có các đề tài phối hợp với BEI Lab.",
   publishedAt: "2026-12-08T00:00:00+07:00",
   formUrl: "https://forms.gle/TxuVcb8Q2E9yfDVy9",
-  supervisor: "TS. Nguyễn Mạnh Thảo",
-  contacts: ["thaonm@uit.edu.vn", "tuanphant@uit.edu.vn"],
+  contacts: ["thaonm@uit.edu.vn", "huytl@uit.edu.vn", "tuanphant@uit.edu.vn"],
   requirements: [
     "Sinh viên năm 2",
     "Thiết kế bo mạch",
@@ -24,9 +23,13 @@ export const recruitment = {
     "Được hỗ trợ kinh phí thực hiện đề tài",
   ],
   projects: [
-    { title: "High-Throughput Long-Range Wireless Communication for Embedded IoT Systems", slots: 2, image: "/news/tuyen-sinh-vien/1.jpg" },
-    { title: "TinyML for Audio Applications on Resource-Constrained IoT Devices", slots: 2, image: "/news/tuyen-sinh-vien/2.jpg" },
-    { title: "Energy-Aware Wake-up Communication for Plant-Powered IoT Nodes", slots: 2, image: "/news/tuyen-sinh-vien/3.jpg" },
+    { title: "High-Throughput Long-Range Wireless Communication for Embedded IoT Systems", slots: 2, supervisor: "TS. Nguyễn Mạnh Thảo", image: "/news/tuyen-sinh-vien/1.jpg" },
+    { title: "TinyML for Audio Applications on Resource-Constrained IoT Devices", slots: 2, supervisor: "TS. Nguyễn Mạnh Thảo", image: "/news/tuyen-sinh-vien/2.jpg" },
+    { title: "Energy-Aware Wake-up Communication for Plant-Powered IoT Nodes", slots: 2, supervisor: "TS. Nguyễn Mạnh Thảo", image: "/news/tuyen-sinh-vien/3.jpg" },
+    { title: "Low-Cost Embedded IoT Device for Real-Time Soil Respiration Monitoring", slots: 2, supervisor: "PGS.TS. Trịnh Lê Huy", partner: "BEI Lab", image: "/news/tuyen-sinh-vien/4.jpg" },
+    { title: "Low-Power ISAC-Based Parking Slot Detection Device for Smart Parking", slots: 2, supervisor: "PGS.TS. Trịnh Lê Huy", partner: "BEI Lab", image: "/news/tuyen-sinh-vien/5.jpg" },
+    { title: "Wake-Up Radio (WuR) Technology Development Based on the E04 Module", slots: 2, supervisor: "PGS.TS. Trịnh Lê Huy", partner: "BEI Lab", image: "/news/tuyen-sinh-vien/6.jpg" },
+    { title: "Vehicle-Mounted Embedded Device for Road Surface Quality Monitoring", slots: 2, supervisor: "PGS.TS. Trịnh Lê Huy", partner: "BEI Lab", image: "/news/tuyen-sinh-vien/7.jpg" },
   ],
 };
 

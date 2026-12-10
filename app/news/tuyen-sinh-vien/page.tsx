@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 export default function RecruitmentPage() {
   const date = postDate(recruitmentPost);
   const totalSlots = r.projects.reduce((n, p) => n + p.slots, 0);
+  const supervisors = [...new Set(r.projects.map((p) => p.supervisor))];
 
   return (
     <main className="max-w-4xl mx-auto px-4 py-10 sm:py-14">
@@ -29,7 +30,15 @@ export default function RecruitmentPage() {
           <p>
             Nhóm nghiên cứu <strong>TTLab (The Things Lab)</strong> — Khoa Kỹ thuật Máy tính, Trường ĐH Công nghệ Thông tin,
             ĐHQG-HCM — tuyển <strong>{totalSlots} sinh viên</strong> tham gia {r.projects.length} đề tài nghiên cứu về IoT, truyền
-            thông không dây và TinyML. Giảng viên hướng dẫn: <strong>{r.supervisor}</strong>.
+            thông không dây, TinyML và hệ thống nhúng, trong đó có các đề tài phối hợp với <strong>BEI Lab</strong>. Giảng viên
+            hướng dẫn:{" "}
+            {supervisors.map((s, i) => (
+              <span key={s}>
+                {i > 0 && ", "}
+                <strong>{s}</strong>
+              </span>
+            ))}
+            .
           </p>
         </div>
 
@@ -45,7 +54,9 @@ export default function RecruitmentPage() {
               </a>
               <figcaption className="p-4">
                 <p className="font-semibold text-neutral-900 dark:text-white">{p.title}</p>
-                <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">Số lượng: {p.slots} sinh viên</p>
+                <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
+                  GVHD: {p.supervisor} · {p.slots} sinh viên{p.partner && ` · Phối hợp với ${p.partner}`}
+                </p>
               </figcaption>
             </figure>
           ))}
